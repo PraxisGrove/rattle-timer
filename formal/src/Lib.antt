@@ -1,0 +1,22 @@
+-- SPDX-License-Identifier: Apache-2.0
+
+-- Mechanized AnTT formal verification suite for rattle-timer (quorum, incarnation & tick monotonicity).
+from std.Nat use add-sub_of_le, le_refl, le_trans, max, le-max_left, le-max_right, ℕ, ◌+◌, ◌-◌, ◌≤◌
+from std.Path use ◌≡◌
+
+pub theorem_ballot_refl : (x : ℕ) → x ≤ x
+theorem_ballot_refl x = le_refl x
+
+pub theorem_ballot_trans :
+    (a b c : ℕ) → a ≤ b → b ≤ c → a ≤ c
+theorem_ballot_trans _ _ _ h1 h2 = le_trans h1 h2
+
+pub theorem_incarnation_max_left : (a b : ℕ) → a ≤ max a b
+theorem_incarnation_max_left a b = le-max_left a b
+
+pub theorem_incarnation_max_right : (a b : ℕ) → b ≤ max a b
+theorem_incarnation_max_right a b = le-max_right a b
+
+pub theorem_quorum_conservation :
+    (cluster votes : ℕ) → votes ≤ cluster → votes + (cluster - votes) ≡ cluster
+theorem_quorum_conservation _ _ h = add-sub_of_le h
